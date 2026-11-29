@@ -217,7 +217,3 @@ Gon uses multi_json with autodetect mode, so all you need is just require your J
 ## License
 
 The MIT License
-
-## Security Contact
-
-To report a security vulnerability, please use the [Tidelift security contact](https://tidelift.com/security). Tidelift will coordinate the fix and disclosure.
