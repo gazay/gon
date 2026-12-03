@@ -26,13 +26,6 @@ Lint/UnderscorePrefixedVariableName:
     - 'lib/gon/base.rb'
 
 # Offense count: 1
-# This cop supports safe autocorrection (--autocorrect).
-# Configuration parameters: IgnoreEmptyBlocks, AllowUnusedKeywordArguments.
-Lint/UnusedBlockArgument:
-  Exclude:
-    - 'lib/gon/jbuilder/parser.rb'
-
-# Offense count: 1
 # Configuration parameters: AllowedMethods, AllowedPatterns, CountRepeatedAttributes.
 Metrics/AbcSize:
   Max: 18
@@ -102,12 +95,6 @@ Style/Documentation:
     - 'lib/gon/spec_helpers.rb'
     - 'lib/gon/watch.rb'
 
-# Offense count: 2
-# This cop supports safe autocorrection (--autocorrect).
-Style/EvalWithLocation:
-  Exclude:
-    - 'lib/gon/jbuilder/parser.rb'
-
 # Offense count: 3
 # This cop supports safe autocorrection (--autocorrect).
 Style/IfUnlessModifier:
@@ -136,19 +123,6 @@ Style/OptionalBooleanParameter:
     - 'lib/gon/jbuilder.rb'
     - 'lib/gon/rabl.rb'
     - 'spec/gon/helpers_spec.rb'
-
-# Offense count: 1
-# This cop supports unsafe autocorrection (--autocorrect-all).
-# Configuration parameters: Methods.
-Style/RedundantArgument:
-  Exclude:
-    - 'lib/gon/jbuilder/parser.rb'
-
-# Offense count: 1
-# This cop supports unsafe autocorrection (--autocorrect-all).
-Style/RedundantInterpolation:
-  Exclude:
-    - 'lib/gon/jbuilder/parser.rb'
 
 # Offense count: 14
 # This cop supports unsafe autocorrection (--autocorrect-all).

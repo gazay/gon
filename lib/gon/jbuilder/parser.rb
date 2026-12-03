@@ -22,7 +22,7 @@ class Gon
         wrap_locals_in_methods locals
 
         partials = find_partials(File.readlines(template_location))
-        source = partials.join('')
+        source = partials.join
 
         parse_source source, controller
       end
@@ -60,7 +60,7 @@ class Gon
       def wrap_locals_in_methods(locals)
         locals.each do |name, value|
           self.class.class_eval do
-            define_method "#{name}" do
+            define_method name.to_s do
               value
             end
           end
@@ -69,7 +69,7 @@ class Gon
 
       def parse_source(source, controller)
         output = ::JbuilderTemplate.encode(controller) do |json|
-          eval source
+          eval source, binding, __FILE__, __LINE__
         end
         JSON.parse(output)
       end
@@ -85,10 +85,10 @@ class Gon
       end
 
       def set_options_from_hash(options_hash)
-        options = eval "{#{options_hash}}"
+        options = eval "{#{options_hash}}", binding, __FILE__, __LINE__
         options.each do |name, val|
           instance_variable_set("@#{name}", val)
-          eval "def #{name}; self.instance_variable_get('@' + '#{name}'); end"
+          eval "def #{name}; self.instance_variable_get('@' + '#{name}'); end", binding, __FILE__, __LINE__
         end
       end
 
