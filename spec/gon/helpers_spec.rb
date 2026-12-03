@@ -26,7 +26,7 @@ describe 'Gon Helpers' do
       it 'outputs correct js with an integer' do
         Gon.int = 1
         expect(view.include_gon).to eq(wrap_script(
-                                         'window.gon={};' +
+                                         'window.gon={};' \
                                          'gon.int=1;'
                                        ))
       end
@@ -43,8 +43,7 @@ describe 'Gon Helpers' do
         Gon.str = "</script><script>alert('!')</script>"
         escaped_str = "\\u003c/script\\u003e\\u003cscript\\u003ealert('!')\\u003c/script\\u003e"
         expect(view.include_gon).to eq(wrap_script(
-                                         'window.gon={};' +
-                                         %(gon.str="#{escaped_str}";)
+                                         "window.gon={};gon.str=\"#{escaped_str}\";"
                                        ))
       end
     end
@@ -52,43 +51,43 @@ describe 'Gon Helpers' do
     context 'formatting options' do
       it 'outputs correct js with an integer and type' do
         Gon.int = 1
-        expect(view.include_gon(type: true)).to eq('<script type="text/javascript">' +
-                                      "\n//<![CDATA[\n" +
-                                      'window.gon={};' +
-                                      'gon.int=1;' +
-                                      "\n//]]>\n" +
-                                    '</script>')
+        expect(view.include_gon(type: true)).to eq('<script type="text/javascript">' \
+                                                   "\n//<![CDATA[\n" \
+                                                   'window.gon={};' \
+                                                   'gon.int=1;' \
+                                                   "\n//]]>\n" \
+                                                   '</script>')
       end
 
       it 'outputs correct js with an integer, camel-case and namespace' do
         Gon.int_cased = 1
         expect(view.include_gon(camel_case: true, namespace: 'camel_cased')).to eq(
-          wrap_script('window.camel_cased={};' +
-            'camel_cased.intCased=1;')
+          wrap_script('window.camel_cased={};' \
+                      'camel_cased.intCased=1;')
         )
       end
 
       it 'outputs correct js with camel_depth = :recursive' do
         Gon.test_hash = { test_depth_one: { test_depth_two: 1 } }
         expect(view.include_gon(camel_case: true, camel_depth: :recursive)).to eq(
-          wrap_script('window.gon={};' +
-            'gon.testHash={"testDepthOne":{"testDepthTwo":1}};')
+          wrap_script('window.gon={};' \
+                      'gon.testHash={"testDepthOne":{"testDepthTwo":1}};')
         )
       end
 
       it 'outputs correct js with camel_depth = 2' do
         Gon.test_hash = { test_depth_one: { test_depth_two: 1 } }
         expect(view.include_gon(camel_case: true, camel_depth: 2)).to eq(
-          wrap_script('window.gon={};' +
-            'gon.testHash={"testDepthOne":{"test_depth_two":1}};')
+          wrap_script('window.gon={};' \
+                      'gon.testHash={"testDepthOne":{"test_depth_two":1}};')
         )
       end
 
       it 'outputs correct js for an array with camel_depth = :recursive' do
         Gon.test_hash = { test_depth_one: [{ test_depth_two: 1 }, { test_depth_two: 2 }] }
         expect(view.include_gon(camel_case: true, camel_depth: :recursive)).to eq(
-          wrap_script('window.gon={};' +
-            'gon.testHash={"testDepthOne":[{"testDepthTwo":1},{"testDepthTwo":2}]};')
+          wrap_script('window.gon={};' \
+                      'gon.testHash={"testDepthOne":[{"testDepthTwo":1},{"testDepthTwo":2}]};')
         )
       end
 
@@ -97,8 +96,8 @@ describe 'Gon Helpers' do
         view.include_gon(camel_case: true)
 
         expect(view.include_gon(camel_case: false)).to eq(
-          wrap_script('window.gon={};' +
-            'gon.test_hash=1;')
+          wrap_script('window.gon={};' \
+                      'gon.test_hash=1;')
         )
       end
     end
@@ -107,7 +106,7 @@ describe 'Gon Helpers' do
       it 'outputs correct js with an integer and without tag' do
         Gon.int = 1
         expect(view.include_gon(need_tag: false)).to eq(
-          'window.gon={};' +
+          'window.gon={};' \
           'gon.int=1;'
         )
       end
@@ -128,7 +127,7 @@ describe 'Gon Helpers' do
       it 'outputs correct js without variables, without tag, gon init and an integer' do
         Gon.int = 1
         expect(view.include_gon(need_tag: false, init: true)).to eq(
-          'window.gon={};' +
+          'window.gon={};' \
           'gon.int=1;'
         )
       end
@@ -137,9 +136,9 @@ describe 'Gon Helpers' do
         Gon.int = 1
         expect(view.include_gon(cdata: false, type: false)).to eq(
           wrap_script(
-            "\n" +
-            'window.gon={};' +
-            'gon.int=1;' +
+            "\n" \
+            'window.gon={};' \
+            'gon.int=1;' \
             "\n", false
           )
         )
@@ -161,76 +160,76 @@ describe 'Gon Helpers' do
     context 'global variables' do
       it 'outputs correct js with a global integer' do
         Gon.global.int = 1
-        expect(view.include_gon).to eq('<script>' +
-                                      "\n//<![CDATA[\n" +
-                                      'window.gon={};' +
-                                      'gon.global={"int":1};' +
-                                      "\n//]]>\n" +
-                                    '</script>')
+        expect(view.include_gon).to eq('<script>' \
+                                       "\n//<![CDATA[\n" \
+                                       'window.gon={};' \
+                                       'gon.global={"int":1};' \
+                                       "\n//]]>\n" \
+                                       '</script>')
       end
 
       it 'outputs correct js with both global and local integers' do
         Gon.int = 1
         Gon.global.int = 1
-        expect(view.include_gon).to eq('<script>' +
-                                      "\n//<![CDATA[\n" +
-                                      'window.gon={};' +
-                                      'gon.global={"int":1};' +
-                                      'gon.int=1;' +
-                                      "\n//]]>\n" +
-                                    '</script>')
+        expect(view.include_gon).to eq('<script>' \
+                                       "\n//<![CDATA[\n" \
+                                       'window.gon={};' \
+                                       'gon.global={"int":1};' \
+                                       'gon.int=1;' \
+                                       "\n//]]>\n" \
+                                       '</script>')
       end
 
       it 'outputs correct js with a global string' do
         Gon.global.str = %q(a'b"c)
-        expect(view.include_gon).to eq('<script>' +
-                                      "\n//<![CDATA[\n" +
-                                      'window.gon={};' +
-                                      "gon.global={\"str\":\"a'b\\\"c\"};" +
-                                      "\n//]]>\n" +
-                                    '</script>')
+        expect(view.include_gon).to eq('<script>' \
+                                       "\n//<![CDATA[\n" \
+                                       'window.gon={};' \
+                                       "gon.global={\"str\":\"a'b\\\"c\"};" \
+                                       "\n//]]>\n" \
+                                       '</script>')
       end
 
       it 'outputs correct js with a global script string' do
         Gon.global.str = "</script><script>alert('!')</script>"
         escaped_str = "\\u003c/script\\u003e\\u003cscript\\u003ealert('!')\\u003c/script\\u003e"
-        expect(view.include_gon).to eq('<script>' +
-                                      "\n//<![CDATA[\n" +
-                                      'window.gon={};' +
-                                      "gon.global={\"str\":\"#{escaped_str}\"};" +
-                                      "\n//]]>\n" +
-                                    '</script>')
+        expect(view.include_gon).to eq('<script>' \
+                                       "\n//<![CDATA[\n" \
+                                       'window.gon={};' \
+                                       "gon.global={\"str\":\"#{escaped_str}\"};" \
+                                       "\n//]]>\n" \
+                                       '</script>')
       end
 
       it 'outputs correct js with a unicode line separator in global' do
         Gon.global.str = "\u2028"
-        expect(view.include_gon).to eq('<script>' +
-                                      "\n//<![CDATA[\n" +
-                                      'window.gon={};' +
-                                      'gon.global={"str":"&#x2028;"};' +
-                                      "\n//]]>\n" +
-                                    '</script>')
+        expect(view.include_gon).to eq('<script>' \
+                                       "\n//<![CDATA[\n" \
+                                       'window.gon={};' \
+                                       'gon.global={"str":"&#x2028;"};' \
+                                       "\n//]]>\n" \
+                                       '</script>')
       end
 
       it 'outputs locally overridden value' do
         Gon.str = 'local value'
         Gon.global.str = 'global value'
-        expect(view.include_gon(global_root: '')).to eq('<script>' +
-                                       "\n//<![CDATA[\n" +
-                                       'window.gon={};' +
-                                       'gon.str="local value";' +
-                                       "\n//]]>\n" +
-                                       '</script>')
+        expect(view.include_gon(global_root: '')).to eq('<script>' \
+                                                        "\n//<![CDATA[\n" \
+                                                        'window.gon={};' \
+                                                        'gon.str="local value";' \
+                                                        "\n//]]>\n" \
+                                                        '</script>')
       end
 
       it 'includes the tag attributes in the script tag with global variables' do
         Gon.global.int = 1
-        expect(view.include_gon(nonce: 'test')).to eq('<script nonce="test">' +
-                                      "\n//<![CDATA[\n" +
-                                      'window.gon={};' +
-                                      'gon.global={"int":1};' +
-                                      "\n//]]>\n" +
-                                    '</script>')
+        expect(view.include_gon(nonce: 'test')).to eq('<script nonce="test">' \
+                                                      "\n//<![CDATA[\n" \
+                                                      'window.gon={};' \
+                                                      'gon.global={"int":1};' \
+                                                      "\n//]]>\n" \
+                                                      '</script>')
       end
     end
 
@@ -263,8 +262,8 @@ describe 'Gon Helpers' do
 
     it 'outputs correct js without variables' do
       expect(view.include_gon_amd).to eq(wrap_script(
-                                           'define(\'gon\',[],function(){' +
-                                           'var gon={};return gon;' +
+                                           'define(\'gon\',[],function(){' \
+                                           'var gon={};return gon;' \
                                            '});'
                                          ))
     end
@@ -273,16 +272,16 @@ describe 'Gon Helpers' do
       Gon.int = 1
 
       expect(view.include_gon_amd).to eq(wrap_script(
-                                           'define(\'gon\',[],function(){' +
-                                           'var gon={};gon[\'int\']=1;return gon;' +
+                                           'define(\'gon\',[],function(){' \
+                                           'var gon={};gon[\'int\']=1;return gon;' \
                                            '});'
                                          ))
     end
 
     it 'outputs correct module name when given a namespace' do
       expect(view.include_gon_amd(namespace: 'data')).to eq(wrap_script(
-                                                              'define(\'data\',[],function(){' +
-                                                              'var gon={};return gon;' +
+                                                              'define(\'data\',[],function(){' \
+                                                              'var gon={};return gon;' \
                                                               '});'
                                                             ))
     end
