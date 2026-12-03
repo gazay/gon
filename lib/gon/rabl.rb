@@ -5,6 +5,7 @@ require 'action_view'
 begin
   require 'rabl' # use rabl gem if it's available
 rescue LoadError
+  # rabl is optional; gon.rabl raises a clear error in parse_rabl when it is missing
 end
 
 class Gon
