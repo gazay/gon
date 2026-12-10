@@ -13,12 +13,6 @@ Gemspec/DevelopmentDependencies:
   Exclude:
     - 'gon.gemspec'
 
-# Offense count: 1
-# Configuration parameters: AllowComments, AllowNil.
-Lint/SuppressedException:
-  Exclude:
-    - 'lib/gon/rabl.rb'
-
 # Offense count: 6
 # Configuration parameters: AllowKeywordBlockArguments.
 Lint/UnderscorePrefixedVariableName:
