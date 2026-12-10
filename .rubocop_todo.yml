@@ -103,12 +103,6 @@ Style/IfUnlessModifier:
     - 'lib/gon/spec_helpers.rb'
     - 'spec/gon/thread_spec.rb'
 
-# Offense count: 58
-# This cop supports unsafe autocorrection (--autocorrect-all).
-Style/LineEndConcatenation:
-  Exclude:
-    - 'spec/gon/helpers_spec.rb'
-
 # Offense count: 1
 Style/MissingRespondToMissing:
   Exclude:
@@ -136,11 +130,3 @@ Style/RedundantArgument:
 Style/RedundantInterpolation:
   Exclude:
     - 'lib/gon/jbuilder/parser.rb'
-
-# Offense count: 14
-# This cop supports unsafe autocorrection (--autocorrect-all).
-# Configuration parameters: Mode.
-Style/StringConcatenation:
-  Exclude:
-    - 'lib/gon/jbuilder/parser.rb'
-    - 'spec/gon/helpers_spec.rb'

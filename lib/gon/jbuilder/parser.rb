@@ -105,7 +105,7 @@ class Gon
 
       def construct_path(args)
         last_arg = args.pop
-        tmp_path = 'app/views/' + args.join('/')
+        tmp_path = "app/views/#{args.join('/')}"
         path = path_with_ext(tmp_path + "/_#{last_arg}")
         path || path_with_ext(tmp_path + "/#{last_arg}")
       end
