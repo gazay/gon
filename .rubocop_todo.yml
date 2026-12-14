@@ -89,14 +89,6 @@ Style/EvalWithLocation:
   Exclude:
     - 'lib/gon/jbuilder/parser.rb'
 
-# Offense count: 3
-# This cop supports safe autocorrection (--autocorrect).
-Style/IfUnlessModifier:
-  Exclude:
-    - 'lib/gon.rb'
-    - 'lib/gon/spec_helpers.rb'
-    - 'spec/gon/thread_spec.rb'
-
 # Offense count: 1
 Style/MissingRespondToMissing:
   Exclude:
